@@ -4,24 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GTA VI</title>
+  <!-- جعل الشعار أيقونة للنافذة (Favicon) -->
+  <link rel="icon" type="image/png" href="logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- الشاشة الأولى: الخلفية + الشعار + شريط التحميل + زر التشغيل -->
+  <!-- الشاشة الأولى -->
   <div id="screen1" class="screen">
     <div class="logo-box">
       <img src="logo.png" alt="GTA Logo">
     </div>
 
-    <!-- زر التشغيل (دائرة بداخلها مثلث) -->
+    <!-- زر التشغيل -->
     <div id="playBtn" class="play-btn hidden">
       <div class="circle">
         <div class="triangle"></div>
       </div>
     </div>
 
-    <!-- شريط التحميل في الأسفل -->
+    <!-- شريط التحميل -->
     <div class="loading-bar-container">
       <div id="loadingBar" class="loading-bar"></div>
     </div>
@@ -29,7 +31,9 @@
 
   <!-- الشاشة الثانية: الفيديو -->
   <div id="screen2" class="screen hidden">
-    <video id="memeVideo" src="video.mp4"></video>
+    <div class="video-wrapper">
+      <video id="memeVideo" src="video.mp4" preload="metadata" playsinline></video>
+    </div>
   </div>
 
   <script src="script.js"></script>
