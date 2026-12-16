@@ -1,0 +1,124 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #000;
+}
+
+.screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== الشاشة الأولى ===== */
+#screen1 {
+  background: url('background.jpg') center bottom / cover no-repeat;
+}
+
+/* مكان الشعار في أعلى اليسار */
+.logo-box {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  width: 130px;
+  height: 130px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+
+.logo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ===== شريط التحميل ===== */
+.loading-bar-container {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.loading-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff0080, #ff8c00, #ffcc00);
+  border-radius: 4px;
+  transition: width 0.1s linear;
+}
+
+/* ===== زر التشغيل (دائرة + مثلث) ===== */
+.play-btn {
+  position: absolute;
+  bottom: 90px;
+  left: 40px;
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.circle {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+.play-btn:hover .circle {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(255,255,255,0.6);
+}
+
+.triangle {
+  width: 0;
+  height: 0;
+  border-left: 24px solid #fff;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  margin-left: 6px;
+}
+
+/* ===== الشاشة الثانية (الفيديو) ===== */
+#screen2 video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
